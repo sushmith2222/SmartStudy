@@ -2,7 +2,10 @@
 Student Learning and Study Management Web Application
 
 
-Repository  structure
+
+## 📁 Project Structure
+
+```text
 SmartStudy/
 │
 ├── app.py
@@ -23,3 +26,4 @@ SmartStudy/
 │
 └── static/
     └── style.css
+```
