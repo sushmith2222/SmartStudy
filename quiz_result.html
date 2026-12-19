@@ -1,0 +1,62 @@
+<!doctype html>
+<html>
+  <head>
+    <title>SmartStudy - Quiz Result</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <div class="dashboard-layout">
+      <aside class="sidebar">
+        <h2>📚 SmartStudy</h2>
+        <p class="sidebar-subtitle">Your Learning Space</p>
+
+        <nav class="sidebar-menu">
+          <a href="/dashboard">🏠 Dashboard</a>
+          <a href="/timetable">📅 Timetable</a>
+          <a href="/notes">📝 My Notes</a>
+          <a href="/quiz" class="active">📖 Online Quiz</a>
+          <a href="/progress">📊 Study Progress</a>
+          <a href="/assignments">📌 Assignments</a>
+          <a href="/logout">🚪 Logout</a>
+        </nav>
+      </aside>
+
+      <main class="main-content">
+        <div class="welcome-section">
+          <h1>Quiz Result 🎓</h1>
+          <p>Your learning performance summary.</p>
+        </div>
+
+        <div class="result-panel">
+          <div class="result-icon">🏆</div>
+
+          <h2>Quiz Completed!</h2>
+
+          <p class="result-label">Your Score</p>
+
+          <div class="score">{{ score }} <span>/ 5</span></div>
+
+          {% if score == 5 %}
+          <h3>Excellent Work! 🌟</h3>
+          <p>Perfect score! Keep learning and growing.</p>
+          {% elif score >= 3 %}
+          <h3>Good Job! 👏</h3>
+          <p>Well done! Keep practising to improve.</p>
+          {% else %}
+          <h3>Keep Learning! 🌱</h3>
+          <p>Don't give up. Review the topics and try again.</p>
+          {% endif %}
+
+          <div class="result-actions">
+            <a href="/quiz">Try Again</a>
+            <a href="/dashboard">Back to Dashboard</a>
+          </div>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

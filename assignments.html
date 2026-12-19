@@ -1,0 +1,81 @@
+<!doctype html>
+<html>
+  <head>
+    <title>SmartStudy - Assignments</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <div class="dashboard-layout">
+      <aside class="sidebar">
+        <h2>📚 SmartStudy</h2>
+        <p class="sidebar-subtitle">Your Learning Space</p>
+
+        <nav class="sidebar-menu">
+          <a href="/dashboard">🏠 Dashboard</a>
+          <a href="/timetable">📅 Timetable</a>
+          <a href="/notes">📝 My Notes</a>
+          <a href="/quiz">📖 Online Quiz</a>
+          <a href="/progress">📊 Study Progress</a>
+          <a href="/assignments" class="active">📌 Assignments</a>
+          <a href="/logout">🚪 Logout</a>
+        </nav>
+      </aside>
+
+      <main class="main-content">
+        <div class="welcome-section">
+          <h1>My Assignments 📌</h1>
+          <p>Organize your academic tasks and keep track of due dates.</p>
+        </div>
+
+        <div class="page-panel">
+          <h2>Add New Assignment</h2>
+
+          <form action="/assignments" method="POST">
+            <label>Assignment Title</label>
+            <input
+              type="text"
+              name="title"
+              placeholder="Enter assignment title"
+              required
+            />
+
+            <label>Subject</label>
+            <input
+              type="text"
+              name="subject"
+              placeholder="Enter subject name"
+              required
+            />
+
+            <label>Due Date</label>
+            <input type="date" name="due_date" required />
+
+            <button type="submit">+ Add Assignment</button>
+          </form>
+        </div>
+
+        <div class="page-panel">
+          <h2>Your Saved Assignments</h2>
+
+          {% if assignments %}
+          <div class="assignment-grid">
+            {% for item in assignments %}
+            <div class="assignment-card">
+              <h3>📚 {{ item[1] }}</h3>
+              <p><strong>Subject:</strong> {{ item[2] }}</p>
+              <p><strong>Due Date:</strong> {{ item[3] }}</p>
+            </div>
+            {% endfor %}
+          </div>
+          {% else %}
+          <p>No assignments added yet.</p>
+          {% endif %}
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

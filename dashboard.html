@@ -1,0 +1,85 @@
+<!doctype html>
+<html>
+  <head>
+    <title>SmartStudy Dashboard</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  </head>
+  <body>
+    <div class="dashboard-layout">
+      <aside class="sidebar">
+        <h2>📚 SmartStudy</h2>
+        <p class="sidebar-subtitle">Your Learning Space</p>
+
+        <nav class="sidebar-menu">
+          <a href="/dashboard" class="active">🏠 Dashboard</a>
+          <a href="/timetable">📅 Timetable</a>
+          <a href="/notes">📝 My Notes</a>
+          <a href="/quiz">📖 Online Quiz</a>
+          <a href="/progress">📊 Study Progress</a>
+          <a href="/assignments">📌 Assignments</a>
+          <a href="/logout">🚪 Logout</a>
+        </nav>
+      </aside>
+
+      <main class="main-content">
+        <header class="welcome-section">
+          <div>
+            <p class="welcome-label">STUDENT LEARNING PORTAL</p>
+            <h1>Welcome to SmartStudy! 🌿</h1>
+            <p>Organize your studies, learn better and achieve your goals.</p>
+          </div>
+        </header>
+
+        <section class="overview">
+          <h2>Your Learning Dashboard</h2>
+          <p>Everything you need to manage your studies in one place.</p>
+        </section>
+
+        <section class="dashboard-cards">
+          <div class="feature-card">
+            <div class="feature-icon">📅</div>
+            <h3>Study Timetable</h3>
+            <p>Plan and organize your daily study schedule.</p>
+            <a href="/timetable">Open Timetable →</a>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">📝</div>
+            <h3>Digital Notes</h3>
+            <p>Save and manage your important study notes.</p>
+            <a href="/notes">Open Notes →</a>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">📖</div>
+            <h3>Online Quiz</h3>
+            <p>Test your knowledge with interactive quizzes.</p>
+            <a href="/quiz">Start Quiz →</a>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">📊</div>
+            <h3>Study Progress</h3>
+            <p>Track your study hours and learning progress.</p>
+            <a href="/progress">View Progress →</a>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">📌</div>
+            <h3>Assignments</h3>
+            <p>Keep track of your academic assignments.</p>
+            <a href="/assignments">View Assignments →</a>
+          </div>
+        </section>
+
+        <footer class="dashboard-footer">
+          <p>SmartStudy © 2026 | Learn • Organize • Achieve</p>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>

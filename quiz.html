@@ -1,0 +1,119 @@
+<!doctype html>
+<html>
+  <head>
+    <title>SmartStudy - Online Quiz</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <div class="dashboard-layout">
+      <aside class="sidebar">
+        <h2>📚 SmartStudy</h2>
+        <p class="sidebar-subtitle">Your Learning Space</p>
+
+        <nav class="sidebar-menu">
+          <a href="/dashboard">🏠 Dashboard</a>
+          <a href="/timetable">📅 Timetable</a>
+          <a href="/notes">📝 My Notes</a>
+          <a href="/quiz" class="active">📖 Online Quiz</a>
+          <a href="/progress">📊 Study Progress</a>
+          <a href="/assignments">📌 Assignments</a>
+          <a href="/logout">🚪 Logout</a>
+        </nav>
+      </aside>
+
+      <main class="main-content">
+        <div class="welcome-section">
+          <h1>Knowledge Quiz 📖</h1>
+          <p>Test your knowledge and improve your learning skills.</p>
+        </div>
+
+        <div class="page-panel">
+          <h2>Basic Computer Science Quiz</h2>
+          <p class="quiz-info">Answer all 5 questions and submit your quiz.</p>
+
+          <form action="/quiz" method="POST">
+            <div class="question-card">
+              <h3>1. What does HTML stand for?</h3>
+              <label
+                ><input type="radio" name="q1" value="A" required /> Hyper Text
+                Markup Language</label
+              >
+              <label
+                ><input type="radio" name="q1" value="B" /> High Text Machine
+                Language</label
+              >
+              <label
+                ><input type="radio" name="q1" value="C" /> Hyperlinks Text Mark
+                Language</label
+              >
+              <label
+                ><input type="radio" name="q1" value="D" /> Home Tool Markup
+                Language</label
+              >
+            </div>
+
+            <div class="question-card">
+              <h3>2. Which language is used to style web pages?</h3>
+              <label
+                ><input type="radio" name="q2" value="A" required />
+                Python</label
+              >
+              <label><input type="radio" name="q2" value="B" /> CSS</label>
+              <label><input type="radio" name="q2" value="C" /> SQL</label>
+              <label><input type="radio" name="q2" value="D" /> C</label>
+            </div>
+
+            <div class="question-card">
+              <h3>
+                3. Which function converts a value to an integer in Python?
+              </h3>
+              <label
+                ><input type="radio" name="q3" value="A" required />
+                int()</label
+              >
+              <label><input type="radio" name="q3" value="B" /> str()</label>
+              <label><input type="radio" name="q3" value="C" /> float()</label>
+              <label><input type="radio" name="q3" value="D" /> input()</label>
+            </div>
+
+            <div class="question-card">
+              <h3>4. Which database are we using in SmartStudy?</h3>
+              <label
+                ><input type="radio" name="q4" value="A" required />
+                MongoDB</label
+              >
+              <label><input type="radio" name="q4" value="B" /> Oracle</label>
+              <label><input type="radio" name="q4" value="C" /> SQLite</label>
+              <label
+                ><input type="radio" name="q4" value="D" /> PostgreSQL</label
+              >
+            </div>
+
+            <div class="question-card">
+              <h3>5. Which HTML tag is used for a paragraph?</h3>
+              <label
+                ><input type="radio" name="q5" value="A" required />
+                &lt;h1&gt;</label
+              >
+              <label
+                ><input type="radio" name="q5" value="B" /> &lt;p&gt;</label
+              >
+              <label
+                ><input type="radio" name="q5" value="C" /> &lt;div&gt;</label
+              >
+              <label
+                ><input type="radio" name="q5" value="D" /> &lt;img&gt;</label
+              >
+            </div>
+
+            <button type="submit" class="quiz-submit">Submit Quiz</button>
+          </form>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

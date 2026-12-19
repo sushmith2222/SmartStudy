@@ -1,0 +1,85 @@
+<!doctype html>
+<html>
+  <head>
+    <title>SmartStudy - Study Progress</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <div class="dashboard-layout">
+      <aside class="sidebar">
+        <h2>📚 SmartStudy</h2>
+        <p class="sidebar-subtitle">Your Learning Space</p>
+
+        <nav class="sidebar-menu">
+          <a href="/dashboard">🏠 Dashboard</a>
+          <a href="/timetable">📅 Timetable</a>
+          <a href="/notes">📝 My Notes</a>
+          <a href="/quiz">📖 Online Quiz</a>
+          <a href="/progress" class="active">📊 Study Progress</a>
+          <a href="/assignments">📌 Assignments</a>
+          <a href="/logout">🚪 Logout</a>
+        </nav>
+      </aside>
+
+      <main class="main-content">
+        <div class="welcome-section">
+          <h1>My Study Progress 📊</h1>
+          <p>Track your study hours and monitor your learning journey.</p>
+        </div>
+
+        <div class="progress-summary">
+          <div class="progress-icon">⏳</div>
+          <h3>Total Study Hours</h3>
+          <div class="total-hours">{{ total_hours }}</div>
+          <p>Hours spent learning</p>
+        </div>
+
+        <div class="page-panel">
+          <h2>Add Study Progress</h2>
+
+          <form action="/progress" method="POST">
+            <label>Subject</label>
+            <input
+              type="text"
+              name="subject"
+              placeholder="Enter subject name"
+              required
+            />
+
+            <label>Study Hours</label>
+            <input
+              type="number"
+              name="hours"
+              placeholder="Enter hours studied"
+              min="1"
+              required
+            />
+
+            <button type="submit">+ Add Progress</button>
+          </form>
+        </div>
+
+        <div class="page-panel">
+          <h2>Subject-wise Study Records</h2>
+
+          {% if progress %}
+          <div class="progress-list">
+            {% for item in progress %}
+            <div class="progress-item">
+              <h3>📚 {{ item[1] }}</h3>
+              <p>{{ item[2] }} Hours Studied</p>
+            </div>
+            {% endfor %}
+          </div>
+          {% else %}
+          <p>No study progress added yet.</p>
+          {% endif %}
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

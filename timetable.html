@@ -1,0 +1,72 @@
+<!doctype html>
+<html>
+  <head>
+    <title>SmartStudy - Timetable</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <div class="dashboard-layout">
+      <aside class="sidebar">
+        <h2>📚 SmartStudy</h2>
+        <p class="sidebar-subtitle">Your Learning Space</p>
+
+        <nav class="sidebar-menu">
+          <a href="/dashboard">🏠 Dashboard</a>
+          <a href="/timetable" class="active">📅 Timetable</a>
+          <a href="/notes">📝 My Notes</a>
+          <a href="/quiz">📖 Online Quiz</a>
+          <a href="/progress">📊 Study Progress</a>
+          <a href="/assignments">📌 Assignments</a>
+          <a href="/logout">🚪 Logout</a>
+        </nav>
+      </aside>
+
+      <main class="main-content">
+        <div class="welcome-section">
+          <h1>Study Timetable 📅</h1>
+          <p>Plan your study time and stay organized!</p>
+        </div>
+
+        <div class="page-panel">
+          <h2>Add New Study Schedule</h2>
+
+          <form action="/timetable" method="POST">
+            <label>Subject</label>
+            <input
+              type="text"
+              name="subject"
+              placeholder="Enter subject"
+              required
+            />
+
+            <label>Study Date</label>
+            <input type="date" name="study_date" required />
+
+            <label>Study Time</label>
+            <input type="time" name="study_time" required />
+
+            <button type="submit">+ Add Schedule</button>
+          </form>
+        </div>
+
+        <div class="page-panel">
+          <h2>Your Study Schedule</h2>
+
+          {% if timetable %} {% for item in timetable %}
+          <div class="schedule-item">
+            <h3>{{ item[1] }}</h3>
+            <p>📅 Date: {{ item[2] }}</p>
+            <p>⏰ Time: {{ item[3] }}</p>
+          </div>
+          {% endfor %} {% else %}
+          <p>No study schedules added yet.</p>
+          {% endif %}
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

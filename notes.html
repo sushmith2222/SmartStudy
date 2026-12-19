@@ -1,0 +1,77 @@
+<!doctype html>
+<html>
+  <head>
+    <title>SmartStudy - Digital Notes</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <div class="dashboard-layout">
+      <aside class="sidebar">
+        <h2>📚 SmartStudy</h2>
+        <p class="sidebar-subtitle">Your Learning Space</p>
+
+        <nav class="sidebar-menu">
+          <a href="/dashboard">🏠 Dashboard</a>
+          <a href="/timetable">📅 Timetable</a>
+          <a href="/notes" class="active">📝 My Notes</a>
+          <a href="/quiz">📖 Online Quiz</a>
+          <a href="/progress">📊 Study Progress</a>
+          <a href="/assignments">📌 Assignments</a>
+          <a href="/logout">🚪 Logout</a>
+        </nav>
+      </aside>
+
+      <main class="main-content">
+        <div class="welcome-section">
+          <h1>My Digital Notes 📝</h1>
+          <p>Keep your important learning notes organized in one place.</p>
+        </div>
+
+        <div class="page-panel">
+          <h2>Create New Note</h2>
+
+          <form action="/notes" method="POST">
+            <label>Subject</label>
+            <input
+              type="text"
+              name="subject"
+              placeholder="Enter subject name"
+              required
+            />
+
+            <label>Note Content</label>
+            <textarea
+              name="content"
+              rows="6"
+              placeholder="Write your study notes here..."
+              required
+            ></textarea>
+
+            <button type="submit">+ Save Note</button>
+          </form>
+        </div>
+
+        <div class="page-panel">
+          <h2>Your Saved Notes</h2>
+
+          {% if notes %}
+          <div class="notes-grid">
+            {% for note in notes %}
+            <div class="note-card">
+              <h3>📘 {{ note[1] }}</h3>
+              <p>{{ note[2] }}</p>
+            </div>
+            {% endfor %}
+          </div>
+          {% else %}
+          <p>No notes added yet. Create your first note!</p>
+          {% endif %}
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
