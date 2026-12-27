@@ -6,6 +6,7 @@ from werkzeug.security import generate_password_hash, check_password_hash
 app = Flask(__name__)
 app.secret_key = "smartstudy_demo_secret_key"
 
+
 def create_database():
     conn = sqlite3.connect("database.db")
     cursor = conn.cursor()
@@ -28,7 +29,6 @@ def create_database():
             study_time TEXT NOT NULL
         )
     """)
-
 
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS notes (
@@ -58,23 +58,25 @@ def create_database():
         )
     """)
 
-
-
-
     conn.commit()
     conn.close()
 
+
 create_database()
+
 
 @app.route("/")
 def home():
     return render_template("index.html")
+
+
 @app.route("/dashboard")
 def dashboard():
     if "student_id" not in session:
         return redirect("/login")
 
     return render_template("dashboard.html")
+
 
 @app.route("/register", methods=["GET", "POST"])
 def register():
@@ -91,17 +93,17 @@ def register():
                 "INSERT INTO students (name, email, password) VALUES (?, ?, ?)",
                 (name, email, password)
             )
-            
 
             conn.commit()
             conn.close()
 
-            return "Registration successful!"
+            return redirect("/login")
 
         except sqlite3.IntegrityError:
             return "Email already registered!"
 
     return render_template("register.html")
+
 
 @app.route("/login", methods=["GET", "POST"])
 def login():
@@ -120,11 +122,12 @@ def login():
 
         if student and check_password_hash(student[3], password):
             session["student_id"] = student[0]
-            return "Login successful!"
+            return redirect("/dashboard")
 
         return "Invalid email or password!"
 
     return render_template("login.html")
+
 
 @app.route("/timetable", methods=["GET", "POST"])
 def timetable():
@@ -155,6 +158,7 @@ def timetable():
 
     return render_template("timetable.html", timetable=timetable_data)
 
+
 @app.route("/notes", methods=["GET", "POST"])
 def notes():
     if "student_id" not in session:
@@ -183,6 +187,7 @@ def notes():
 
     return render_template("notes.html", notes=notes_data)
 
+
 @app.route("/quiz", methods=["GET", "POST"])
 def quiz():
     if "student_id" not in session:
@@ -206,6 +211,7 @@ def quiz():
         return render_template("quiz_result.html", score=score)
 
     return render_template("quiz.html")
+
 
 @app.route("/progress", methods=["GET", "POST"])
 def progress():
@@ -247,6 +253,7 @@ def progress():
         total_hours=total_hours
     )
 
+
 @app.route("/assignments", methods=["GET", "POST"])
 def assignments():
     if "student_id" not in session:
@@ -277,12 +284,11 @@ def assignments():
     return render_template("assignments.html", assignments=assignments_data)
 
 
-
-
 @app.route("/logout")
 def logout():
     session.pop("student_id", None)
     return redirect("/login")
+
 
 if __name__ == "__main__":
     app.run(debug=True)
